@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Finance HUB USA - Loan, EMI, Credit Card, Salary Calculator</title>
+<meta name="description" content="Free Finance Tools for USA - Loan Calculator, EMI Calculator, Credit Card Compare, Salary & Savings Calculator">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#0a2e1f;color:#fff}
+header{background:linear-gradient(135deg,#0a2e1f,#14532d);padding:25px 15px;text-align:center;border-bottom:3px solid #FFD700}
+header h1{font-size:32px;color:#FFD700}
+header h1 span{color:#fff}
+header p{color:#d1fae5;margin-top:8px}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;padding:15px;background:#064e3b;position:sticky;top:0;z-index:10}
+nav button{background:#FFD700;color:#000;border:0;padding:10px 16px;border-radius:20px;font-weight:bold;cursor:pointer}
+nav button:hover{background:#fff}
+.container{max-width:1000px;margin:auto;padding:20px}
+.card{background:#fff;color:#111;border-radius:16px;padding:20px;margin-bottom:20px;border-top:6px solid #FFD700}
+.card h2{color:#14532d;margin-bottom:5px}
+.card p{color:#666;font-size:14px;margin-bottom:15px}
+label{font-weight:bold;font-size:14px;display:block;margin-top:12px}
+input,select{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;margin-top:5px;font-size:16px}
+.btn{width:100%;background:#14532d;color:#fff;border:0;padding:14px;border-radius:10px;font-weight:bold;font-size:16px;margin-top:15px;cursor:pointer}
+.btn-gold{background:#FFD700;color:#000}
+.result{background:#ecfdf5;border:1px solid #a7f3d0;padding:15px;border-radius:10px;margin-top:15px;font-weight:bold;color:#065f46;display:none}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+@media(max-width:600px){.grid{grid-template-columns:1fr} header h1{font-size:26px}}
+.tool-box{display:none}
+.tool-box.active{display:block}
+.info{background:#fff8c5;color:#111;padding:15px;border-radius:12px;margin-bottom:20px}
+footer{text-align:center;padding:20px;color:#a7f3d0;font-size:13px}
+footer a{color:#FFD700;text-decoration:none;margin:0 8px}
+.ads{ background:#112e22; border:1px dashed #FFD700; text-align:center; padding:20px; border-radius:12px; margin:20px 0; color:#FFD700}
+</style>
+</head>
+<body>
+
+<header style="background:linear-gradient(135deg,#0a2e1f,#14532d);padding:25px 15px;text-align:center;border-bottom:3px solid #FFD700">
+  
+  <!-- NEW LOGO -->
+  <div style="display:flex;align-items:center;justify-content:center;gap:12px">
+    <div style="width:60px;height:60px;background:linear-gradient(135deg,#FFD700,#FFA500);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:900;color:#0a2e1f;border:3px solid #fff;box-shadow:0 0 20px #FFD700">$</div>
+    <div style="text-align:left">
+      <h1 style="font-size:32px;color:#FFD700;line-height:1;margin:0">Finance <span style="color:#fff">HUB USA</span></h1>
+      <div style="font-size:12px;letter-spacing:3px;color:#d1fae5;margin-top:4px">★ MONEY • LOAN • SAVE ★</div>
+    </div>
+  </div>
+  <!-- LOGO END -->
+
+  <p style="color:#d1fae5;margin-top:12px">Free Loan, EMI, Credit Card, Salary & Savings Calculators for USA</p>
+</header>
+
+<nav>
+<button onclick="show('loan')">Loan Calculator</button>
+<button onclick="show('emi')">EMI Calculator</button>
+<button onclick="show('card')">Credit Card</button>
+<button onclick="show('salary')">Salary Calculator</button>
+<button onclick="show('savings')">Savings Calculator</button>
+<button onclick="show('insurance')">Insurance Guide</button>
+</nav>
+
+<div class="container">
+
+<div class="ads">ADVERTISEMENT - AdSense Ad Yahan Aayega</div>
+
+<!-- LOAN -->
+<div id="loan" class="tool-box active">
+<div class="card"><h2>1. USA Loan Calculator</h2><p>Kitna Loan loge, Kitni EMI banegi - Turant Pata Karo</p>
+<label>Loan Amount ($)</label><input type="number" id="loanAmt" value="10000">
+<label>Interest Rate % (Yearly)</label><input type="number" id="loanRate" value="8">
+<label>Years</label><input type="number" id="loanYear" value="3">
+<button class="btn" onclick="calcLoan()">Calculate Loan</button>
+<div id="loanRes" class="result"></div>
+</div></div>
+
+<!-- EMI -->
+<div id="emi" class="tool-box">
+<div class="card"><h2>2. EMI Calculator - Car / Home / Personal</h2><p>Har Mahine Kitni EMI Deni Hogi?</p>
+<label>Loan Amount ($)</label><input type="number" id="emiAmt" value="20000">
+<label>Interest %</label><input type="number" id="emiRate" value="7.5">
+<label>Months</label><input type="number" id="emiMonth" value="60">
+<button class="btn" onclick="calcEmi()">Calculate EMI</button>
+<div id="emiRes" class="result"></div>
+</div></div>
+
+<!-- CARD -->
+<div id="card" class="tool-box">
+<div class="card"><h2>3. Best Credit Card in USA - Compare</h2><p>Tumhare liye kaunsa Card Best hai?</p>
+<label>Monthly Spend ($)</label><input type="number" id="spend" value="1000">
+<label>Kya Chahiye?</label><select id="cardType"><option value="cashback">Cashback</option><option value="travel">Travel Points</option><option value="low">Low Interest</option></select>
+<button class="btn btn-gold" onclick="calcCard()">Find Best Card</button>
+<div id="cardRes" class="result"></div>
+<div class="info"><b>Top 3 Cards USA 2026:</b><br>1. Chase Freedom - 5% Cashback<br>2. Amex Gold - Travel Points<br>3. Citi Double Cash - 2% Har Cheez Pe</div>
+</div></div>
+
+<!-- SALARY -->
+<div id="salary" class="tool-box">
+<div class="card"><h2>4. USA Salary Calculator</h2><p>Tax Katne Ke Baad Haath Me Kitna Aayega?</p>
+<label>Yearly Salary ($)</label><input type="number" id="sal" value="60000">
+<label>State</label><select id="state"><option value="0">Texas / Florida - No State Tax</option><option value="5">California - 5%</option><option value="6">New York - 6%</option><option value="4">Other - 4%</option></select>
+<button class="btn" onclick="calcSal()">Calculate Salary</button>
+<div id="salRes" class="result"></div>
+</div></div>
+
+<!-- SAVINGS -->
+<div id="savings" class="tool-box">
+<div class="card"><h2>5. Savings Calculator</h2><p>Paise Jama Karoge Toh Kitne Banenge?</p>
+<label>Monthly Savings ($)</label><input type="number" id="saveAmt" value="500">
+<label>Interest %</label><input type="number" id="saveRate" value="4">
+<label>Years</label><input type="number" id="saveYear" value="5">
+<button class="btn btn-gold" onclick="calcSave()">Calculate Savings</button>
+<div id="saveRes" class="result"></div>
+</div></div>
+
+<!-- INSURANCE -->
+<div id="insurance" class="tool-box">
+<div class="card"><h2>6. Insurance Guide USA</h2><p>Health, Car, Life Insurance - Kya Lena Chahiye?</p>
+<div class="grid">
+<div class="info"><b>Car Insurance</b><br>$120-200 / Month<br>Best: Geico, Progressive</div>
+<div class="info"><b>Health Insurance</b><br>$300-500 / Month<br>Best: Blue Cross, United</div>
+<div class="info"><b>Home Insurance</b><br>$100-150 / Month<br>Best: State Farm</div>
+<div class="info"><b>Life Insurance</b><br>$25-50 / Month<br>Best: Northwestern</div>
+</div>
+<p style="margin-top:10px">Tip: 3 Company se Compare karke hi Insurance lo, $500 saal ka bachega!</p>
+</div></div>
+
+<div class="ads">ADVERTISEMENT - AdSense Ad Yahan Aayega</div>
+
+<div class="card"><h2>About Finance HUB USA</h2><p>Finance HUB USA is a free tool website for people living in USA. Calculate Loan, EMI, Salary, Savings in seconds. No Sign Up Needed. 100% Free.</p></div>
+
+</div>
+
+<footer>
+<a href="#">About Us</a> | <a href="#">Contact Us</a> | <a href="#">Privacy Policy</a> | <a href="#">Terms</a><br><br>© 2026 Finance HUB USA - All Rights Reserved
+</footer>
+
+<script>
+function show(id){document.querySelectorAll('.tool-box').forEach(e=>e.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0)}
+function emiCalc(p,r,n){let m=r/100/12;return p*m*Math.pow(1+m,n)/(Math.pow(1+m,n)-1)}
+function calcLoan(){let p=+document.getElementById('loanAmt').value, r=+document.getElementById('loanRate').value, y=+document.getElementById('loanYear').value; let n=y*12; let emi=emiCalc(p,r,n); let total=emi*n; let el=document.getElementById('loanRes'); el.style.display='block'; el.innerHTML=`Monthly EMI: $${emi.toFixed(2)} <br>Total Pay: $${total.toFixed(2)} <br>Total Interest: $${(total-p).toFixed(2)}`}
+function calcEmi(){let p=+document.getElementById('emiAmt').value, r=+document.getElementById('emiRate').value, n=+document.getElementById('emiMonth').value; let emi=emiCalc(p,r,n); let el=document.getElementById('emiRes'); el.style.display='block'; el.innerHTML=`Your EMI: $${emi.toFixed(2)} / Month <br>Total: $${(emi*n).toFixed(2)}`}
+function calcCard(){let s=+document.getElementById('spend').value, t=document.getElementById('cardType').value; let el=document.getElementById('cardRes'); el.style.display='block'; if(t=='cashback') el.innerHTML=`Best: Citi Double Cash <br>You Will Earn: $${(s*0.02).toFixed(0)} Cashback / Month`; else if(t=='travel') el.innerHTML=`Best: Amex Gold <br>You Will Earn: ${s*2} Points / Month`; else el.innerHTML=`Best: Chase Slate <br>0% Interest for 15 Months!`}
+function calcSal(){let s=+document.getElementById('sal').value, st=+document.getElementById('state').value; let fed=s*0.12; let stateTax=s*st/100; let net=s-fed-stateTax; let el=document.getElementById('salRes'); el.style.display='block'; el.innerHTML=`Yearly In Hand: $${net.toFixed(0)} <br>Monthly In Hand: $${(net/12).toFixed(0)} <br>Federal Tax: $${fed.toFixed(0)} | State Tax: $${stateTax.toFixed(0)}`}
+function calcSave(){let m=+document.getElementById('saveAmt').value, r=+document.getElementById('saveRate').value/100/12, n=+document.getElementById('saveYear').value*12; let fv=m*((Math.pow(1+r,n)-1)/r); let el=document.getElementById('saveRes'); el.style.display='block'; el.innerHTML=`After ${document.getElementById('saveYear').value} Years: $${fv.toFixed(0)} <br>You Saved: $${(m*n).toFixed(0)} <br>Interest Earned: $${(fv-m*n).toFixed(0)}`}
+</script>
+</body>
+</html>
