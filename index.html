@@ -144,5 +144,5 @@ function calcCard(){let s=+document.getElementById('spend').value, t=document.ge
 function calcSal(){let s=+document.getElementById('sal').value, st=+document.getElementById('state').value; let fed=s*0.12; let stateTax=s*st/100; let net=s-fed-stateTax; let el=document.getElementById('salRes'); el.style.display='block'; el.innerHTML=`Yearly In Hand: $${net.toFixed(0)} <br>Monthly In Hand: $${(net/12).toFixed(0)} <br>Federal Tax: $${fed.toFixed(0)} | State Tax: $${stateTax.toFixed(0)}`}
 function calcSave(){let m=+document.getElementById('saveAmt').value, r=+document.getElementById('saveRate').value/100/12, n=+document.getElementById('saveYear').value*12; let fv=m*((Math.pow(1+r,n)-1)/r); let el=document.getElementById('saveRes'); el.style.display='block'; el.innerHTML=`After ${document.getElementById('saveYear').value} Years: $${fv.toFixed(0)} <br>You Saved: $${(m*n).toFixed(0)} <br>Interest Earned: $${(fv-m*n).toFixed(0)}`}
 </script>
-</body>
-</html>
+<a href="about.html">About Us</a> | <a href="contact.html">Contact Us</a> | <a href="privacy.html">Privacy Policy</a>
+</body></html>
